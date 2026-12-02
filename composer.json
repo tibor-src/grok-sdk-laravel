@@ -1,0 +1,66 @@
+{
+    "name": "tibor-src/grok-sdk-laravel",
+    "description": "Unofficial Laravel integration for tibor-src/grok-sdk-php.",
+    "type": "library",
+    "license": "Apache-2.0",
+    "keywords": ["laravel", "grok", "xai", "sdk", "php"],
+    "homepage": "https://github.com/tibor-src/grok-sdk-laravel",
+    "support": {
+        "issues": "https://github.com/tibor-src/grok-sdk-laravel/issues",
+        "source": "https://github.com/tibor-src/grok-sdk-laravel"
+    },
+    "require": {
+        "php": "^8.2.0",
+        "illuminate/support": "^11.48.0 || ^12.56.0 || ^13.23.0",
+        "tibor-src/grok-sdk-php": "^0.2.13"
+    },
+    "conflict": {
+        "laravel/framework": "<11.48.0 || >=14.0.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.10.0",
+        "laravel/pint": "^1.30.3",
+        "orchestra/testbench": "^9.12.0 || ^10.8.0 || ^11.3.0",
+        "pestphp/pest": "^3.8.5 || ^4.7.5",
+        "pestphp/pest-plugin-type-coverage": "^3.0 || ^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "TiborSrc\\GrokSdkLaravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "TiborSrc\\GrokSdkLaravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "TiborSrc\\GrokSdkLaravel\\GrokSdkLaravelServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "lint": "pint -v",
+        "test:lint": "pint --test -v",
+        "test:types": "phpstan analyse --ansi",
+        "test:type-coverage": "pest --type-coverage --min=100 --colors=always",
+        "test:unit": "pest --colors=always",
+        "test": [
+            "@test:lint",
+            "@test:types",
+            "@test:type-coverage",
+            "@test:unit"
+        ]
+    },
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

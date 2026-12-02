@@ -1,0 +1,12 @@
+tibor-src/grok-sdk-laravel
+Unofficial Laravel package for the Grok PHP client
+
+This repository is not an official xAI or SpaceXSI package.
+It depends on tibor-src/grok-sdk-php.
+
+This package succeeds tibor-src/xai-sdk-laravel. See UPGRADE.md.
+
+tibor-src/grok-sdk-php is an independent port of the experimental
+SpaceXSI TypeScript SDK and is not published or maintained by xAI.
+The primary client class is Grok. SpaceXSI and SpaceXAI aliases
+are not defined in that PHP package or in this Laravel package.
