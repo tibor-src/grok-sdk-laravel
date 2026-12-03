@@ -2,6 +2,10 @@
 
 Releases of this Laravel integration through 0.2.13 were published as `tibor-src/xai-sdk-laravel`. This package continues that line as `tibor-src/grok-sdk-laravel`. Version numbers follow `@grok/sdk` (also published as `@xai-official/sdk`). See [UPGRADE.md](./UPGRADE.md).
 
+## [Unreleased]
+
+Drop Laravel 11 support. Laravel 11 is end of life (bug fixes ended 3 Sep 2025, security fixes ended 12 Mar 2026). Composer and CI now require Laravel 12 or 13.
+
 ## [0.2.13] - 2026-12-02
 
 First release of `tibor-src/grok-sdk-laravel`. Requires `tibor-src/grok-sdk-php` `^0.2.13`, matching `@grok/sdk` 0.2.13 (also published as `@xai-official/sdk`). API behavior matches `tibor-src/xai-sdk-laravel` v0.2.13.

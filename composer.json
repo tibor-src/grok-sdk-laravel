@@ -11,16 +11,16 @@
     },
     "require": {
         "php": "^8.2.0",
-        "illuminate/support": "^11.48.0 || ^12.56.0 || ^13.23.0",
+        "illuminate/support": "^12.56.0 || ^13.23.0",
         "tibor-src/grok-sdk-php": "^0.2.13"
     },
     "conflict": {
-        "laravel/framework": "<11.48.0 || >=14.0.0"
+        "laravel/framework": "<12.56.0 || >=14.0.0"
     },
     "require-dev": {
         "larastan/larastan": "^3.10.0",
         "laravel/pint": "^1.30.3",
-        "orchestra/testbench": "^9.12.0 || ^10.8.0 || ^11.3.0",
+        "orchestra/testbench": "^10.8.0 || ^11.3.0",
         "pestphp/pest": "^3.8.5 || ^4.7.5",
         "pestphp/pest-plugin-type-coverage": "^3.0 || ^4.0"
     },

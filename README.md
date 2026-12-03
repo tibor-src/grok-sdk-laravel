@@ -12,7 +12,7 @@ This package is not published or maintained by xAI. It registers that PHP client
 composer require tibor-src/grok-sdk-laravel
 ```
 
-Requires PHP 8.2 or newer and `tibor-src/grok-sdk-php` 0.2.13 or newer. Set `XAI_API_KEY` or `GROK_API_KEY` in the environment (`XAI_API_KEY` is used when both are set), then publish the config if you want to override the client's constructor options:
+Requires PHP 8.2 or newer, Laravel 12 or 13, and `tibor-src/grok-sdk-php` 0.2.13 or newer. Laravel 11 is not supported. Set `XAI_API_KEY` or `GROK_API_KEY` in the environment (`XAI_API_KEY` is used when both are set), then publish the config if you want to override the client's constructor options:
 
 ```bash
 php artisan vendor:publish --tag=grok-config
