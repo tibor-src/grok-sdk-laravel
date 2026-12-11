@@ -2,6 +2,27 @@
 
 Releases of this Laravel integration through 0.2.13 were published as `tibor-src/xai-sdk-laravel`. This package continues that line as `tibor-src/grok-sdk-laravel`. Version numbers follow `@grok/sdk` (also published as `@xai-official/sdk`). See [UPGRADE.md](./UPGRADE.md).
 
+## [0.2.14] - 2026-12-11
+
+Require `tibor-src/grok-sdk-php` `^0.2.14`, matching `@grok/sdk` 0.2.14. The previous Laravel release (`v0.2.13.1`) allowed `^0.2.13`.
+
+Config, the facade, and the service provider are unchanged. `grok-sdk-php` 0.2.14 adds no constructor options. Realtime connect timeout and event-buffer size are per-connect options on the PHP client, not `config/grok.php` keys. These 0.2.14 behaviors are available on the resolved client:
+
+- Realtime voice (Speech to Speech) WebSocket: `$client->voice->realtime->connect()` authenticates with the container client's API key via the `Authorization` header. Standalone `connectRealtime(['clientSecret' => $secret])` authenticates with an ephemeral token via the `xai-client-secret.<token>` subprotocol. Pass a `WebSocket` option to inject another implementation (for tests).
+- `RealtimeConnection` with `send()`, binary `sendAudio()` and `onAudio()`, typed `on()` / `on('*')` listeners, `onError()`, bounded `foreach` iteration, `close()`, and `waitClosed()`.
+- `KNOWN_REALTIME_SERVER_EVENT_TYPES` and `isKnownRealtimeServerEventType()`, including `"ping"` keepalive events.
+- SIP call control: `$client->voice->calls->hangup()` (`POST /v1/realtime/calls/{call_id}/hangup`) and `$client->voice->calls->refer()` (`POST /v1/realtime/calls/{call_id}/refer`).
+- A request sends `user-agent: grok-sdk/0.2.14 (php)` unless `default_headers` already sets `user-agent`.
+- `xai-sdk-version` is `php/0.2.14` on every request. A value set in `default_headers` is replaced with that.
+
+Not part of the Laravel layer:
+
+- The WebSocket client, `RealtimeConnection`, event-type registry, SIP path encoding, and `SDK_VERSION` live in `grok-sdk-php`. This package does not open sockets or keep its own event list.
+- The TypeScript release also overrides `minimatch` to 11.0.10 (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`), updates `scripts/test-package.mjs` and `vitest.config.ts`, and adds `.gitleaksignore`. Those are JavaScript tooling.
+- `realtime.compile.ts` is TypeScript-only compile checks. PHP covers the event-type registry in Pest tests.
+- PHP has no browser or Worker runtime, so the TypeScript guard that refuses `$client->voice->realtime->connect()` in browsers is not ported. `connectRealtime()` still refuses an `apiKey`.
+- Node 22 `globalThis.WebSocket` / `unref()` timers and async Blob frame ordering are TypeScript-only. PHP ships a stream client; `Blob` audio frames are already buffered bytes.
+
 ## [0.2.13.1] - 2026-12-03
 
 Drop Laravel 11 support. Laravel 11 is end of life (bug fixes ended 3 Sep 2025, security fixes ended 12 Mar 2026). Composer and CI now require Laravel 12 or 13.

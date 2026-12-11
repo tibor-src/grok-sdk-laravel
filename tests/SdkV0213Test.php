@@ -10,8 +10,7 @@ use TiborSrc\GrokSdkPhp\Http\HttpResponse;
 it('loads grok-sdk-php 0.2.13', function () {
     expect(version_compare(\TiborSrc\GrokSdkPhp\SDK_VERSION, '0.2.13', '>='))->toBeTrue()
         ->and(version_compare(\TiborSrc\GrokSdkPhp\SDK_VERSION, '0.3.0', '<'))->toBeTrue()
-        ->and(\TiborSrc\GrokSdkPhp\SDK_VERSION)->toBe('0.2.13')
-        ->and(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)->toBe('grok-sdk/0.2.13 (php)');
+        ->and(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)->toBe('grok-sdk/'.\TiborSrc\GrokSdkPhp\SDK_VERSION.' (php)');
 });
 
 it('sends the 0.2.13 sdk headers from the resolved Grok client', function () {
@@ -34,8 +33,8 @@ it('sends the 0.2.13 sdk headers from the resolved Grok client', function () {
     assert($request instanceof HttpRequest);
 
     expect($requests)->toHaveCount(1)
-        ->and($request->headers->get('user-agent'))->toBe('grok-sdk/0.2.13 (php)')
-        ->and($request->headers->get('xai-sdk-version'))->toBe('php/0.2.13');
+        ->and($request->headers->get('user-agent'))->toBe(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)
+        ->and($request->headers->get('xai-sdk-version'))->toBe('php/'.\TiborSrc\GrokSdkPhp\SDK_VERSION);
 });
 
 it('keeps a configured user agent and still stamps the 0.2.13 php sdk version', function () {
@@ -65,7 +64,7 @@ it('keeps a configured user agent and still stamps the 0.2.13 php sdk version', 
 
     expect($requests)->toHaveCount(1)
         ->and($request->headers->get('user-agent'))->toBe('curl/8')
-        ->and($request->headers->get('xai-sdk-version'))->toBe('php/0.2.13');
+        ->and($request->headers->get('xai-sdk-version'))->toBe('php/'.\TiborSrc\GrokSdkPhp\SDK_VERSION);
 });
 
 it('resolves the README Grok example to the Grok binding', function () {

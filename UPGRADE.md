@@ -13,14 +13,14 @@ composer require tibor-src/grok-sdk-laravel
 composer remove tibor-src/xai-sdk-laravel
 ```
 
-This package requires `tibor-src/grok-sdk-php` `^0.2.13`. Remove `tibor-src/xai-sdk-php` if Composer still has it after the swap.
+This package requires `tibor-src/grok-sdk-php` `^0.2.14`. Remove `tibor-src/xai-sdk-php` if Composer still has it after the swap.
 
 ## Mapping
 
 | Old (`tibor-src/xai-sdk-laravel`) | New (`tibor-src/grok-sdk-laravel`) |
 | --- | --- |
 | Composer name `tibor-src/xai-sdk-laravel` | `tibor-src/grok-sdk-laravel` |
-| Requires `tibor-src/xai-sdk-php` `^0.2.13` | Requires `tibor-src/grok-sdk-php` `^0.2.13` |
+| Requires `tibor-src/xai-sdk-php` `^0.2.13` | Requires `tibor-src/grok-sdk-php` `^0.2.14` |
 | Namespace `TiborSrc\XaiSdkLaravel` | `TiborSrc\GrokSdkLaravel` |
 | `TiborSrc\XaiSdkLaravel\XaiSdkLaravelServiceProvider` | `TiborSrc\GrokSdkLaravel\GrokSdkLaravelServiceProvider` |
 | `TiborSrc\XaiSdkLaravel\Facades\Grok` | `TiborSrc\GrokSdkLaravel\Facades\Grok` |
