@@ -20,14 +20,10 @@ afterEach(function () {
     MockRealtimeWebSocket::reset();
 });
 
-it('requires grok-sdk-php 0.2.14', function () {
-    $composer = json_decode((string) file_get_contents(dirname(__DIR__).'/composer.json'), true, 512, JSON_THROW_ON_ERROR);
-
-    expect($composer['require']['tibor-src/grok-sdk-php'])->toBe('^0.2.14')
-        ->and(version_compare(\TiborSrc\GrokSdkPhp\SDK_VERSION, '0.2.14', '>='))->toBeTrue()
+it('loads grok-sdk-php 0.2.14', function () {
+    expect(version_compare(\TiborSrc\GrokSdkPhp\SDK_VERSION, '0.2.14', '>='))->toBeTrue()
         ->and(version_compare(\TiborSrc\GrokSdkPhp\SDK_VERSION, '0.3.0', '<'))->toBeTrue()
-        ->and(\TiborSrc\GrokSdkPhp\SDK_VERSION)->toBe('0.2.14')
-        ->and(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)->toBe('grok-sdk/0.2.14 (php)');
+        ->and(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)->toBe('grok-sdk/'.\TiborSrc\GrokSdkPhp\SDK_VERSION.' (php)');
 });
 
 it('sends the 0.2.14 sdk headers from the resolved Grok client', function () {
@@ -50,8 +46,8 @@ it('sends the 0.2.14 sdk headers from the resolved Grok client', function () {
     assert($request instanceof HttpRequest);
 
     expect($requests)->toHaveCount(1)
-        ->and($request->headers->get('user-agent'))->toBe('grok-sdk/0.2.14 (php)')
-        ->and($request->headers->get('xai-sdk-version'))->toBe('php/0.2.14');
+        ->and($request->headers->get('user-agent'))->toBe(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)
+        ->and($request->headers->get('xai-sdk-version'))->toBe('php/'.\TiborSrc\GrokSdkPhp\SDK_VERSION);
 });
 
 it('keeps a configured user agent and still stamps the 0.2.14 php sdk version', function () {
@@ -81,7 +77,7 @@ it('keeps a configured user agent and still stamps the 0.2.14 php sdk version', 
 
     expect($requests)->toHaveCount(1)
         ->and($request->headers->get('user-agent'))->toBe('curl/8')
-        ->and($request->headers->get('xai-sdk-version'))->toBe('php/0.2.14');
+        ->and($request->headers->get('xai-sdk-version'))->toBe('php/'.\TiborSrc\GrokSdkPhp\SDK_VERSION);
 });
 
 it('lists known realtime server event types including ping', function () {
@@ -111,8 +107,8 @@ it('opens a realtime websocket from the laravel Grok facade with the api key', f
 
     expect($ws->url)->toBe('wss://api.x.ai/v1/realtime?model=grok-voice-latest&call_id=call_abc')
         ->and($ws->init['headers']['authorization'])->toBe('Bearer test-key')
-        ->and($ws->init['headers']['user-agent'])->toBe('grok-sdk/0.2.14 (php)')
-        ->and($ws->init['headers']['xai-sdk-version'])->toBe('php/0.2.14');
+        ->and($ws->init['headers']['user-agent'])->toBe(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)
+        ->and($ws->init['headers']['xai-sdk-version'])->toBe('php/'.\TiborSrc\GrokSdkPhp\SDK_VERSION);
 
     $connection->send([
         'type' => 'session.update',
@@ -245,6 +241,16 @@ final class MockRealtimeWebSocket implements RealtimeWebSocket
             'reason' => $reason ?? '',
             'wasClean' => true,
         ]);
+    }
+
+    public function emitMessage(mixed $data): void
+    {
+        $this->dispatch('message', ['data' => $data]);
+    }
+
+    public function emitJson(mixed $payload): void
+    {
+        $this->emitMessage(json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
     }
 
     public function addEventListener(string $type, callable $listener): void

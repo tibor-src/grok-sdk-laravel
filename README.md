@@ -12,7 +12,7 @@ This package is not published or maintained by xAI. It registers that PHP client
 composer require tibor-src/grok-sdk-laravel
 ```
 
-Requires PHP 8.2 or newer, Laravel 12 or 13, and `tibor-src/grok-sdk-php` 0.2.14 or newer. Laravel 11 is not supported. Set `XAI_API_KEY` or `GROK_API_KEY` in the environment (`XAI_API_KEY` is used when both are set), then publish the config if you want to override the client's constructor options:
+Requires PHP 8.2 or newer, Laravel 12 or 13, and `tibor-src/grok-sdk-php` 0.2.15 or newer. Laravel 11 is not supported. Set `XAI_API_KEY` or `GROK_API_KEY` in the environment (`XAI_API_KEY` is used when both are set), then publish the config if you want to override the client's constructor options:
 
 ```bash
 php artisan vendor:publish --tag=grok-config
@@ -57,17 +57,52 @@ The binding is the PHP client. It exposes:
 - `tokenizer` (`encode`)
 - `account` (`apiKey`)
 
+## grok-sdk-php 0.2.15
+
+The resolved client uses `tibor-src/grok-sdk-php` 0.2.15 (`@grok/sdk` 0.2.15, also published as `@xai-official/sdk`). This package requires `^0.2.15`. Config, the facade, and the service provider are unchanged. `ptime_ms` is a realtime `session.update` payload field, not a `config/grok.php` key.
+
+- `$connection->on()` / `onAudio()` / `onError()` return an unsubscribe function. Calling that function a second time is a no-op and does not drop listeners added later for the same event.
+- When the output format is `audio/opus`, set `ptime_ms` to `10` or `20` on `session.audio.output.format` to choose the output packet duration in milliseconds. The server default is `10`.
+- A request sends `user-agent: grok-sdk/0.2.15 (php)` unless `default_headers` already sets `user-agent`.
+- `xai-sdk-version` is `php/0.2.15` on every request. A value set in `default_headers` is replaced with that.
+
+```php
+use TiborSrc\GrokSdkLaravel\Facades\Grok;
+
+$connection = Grok::getFacadeRoot()->voice->realtime->connect([
+    'model' => 'grok-voice-latest',
+]);
+
+$off = $connection->on('input_audio_buffer.cleared', function (array $event): void {
+    // ...
+});
+$off();
+$off();
+
+$connection->send([
+    'type' => 'session.update',
+    'session' => [
+        'audio' => [
+            'output' => [
+                'format' => ['type' => 'audio/opus', 'ptime_ms' => 20],
+                'transport' => 'binary',
+            ],
+        ],
+    ],
+]);
+```
+
 ## grok-sdk-php 0.2.14
 
-The resolved client uses `tibor-src/grok-sdk-php` 0.2.14 (`@grok/sdk` 0.2.14, also published as `@xai-official/sdk`). This package requires `^0.2.14`. Config, the facade, and the service provider are unchanged. Realtime connect timeout and event-buffer size are per-connect options on the PHP client, not `config/grok.php` keys.
+The resolved client includes `tibor-src/grok-sdk-php` behavior from 0.2.14 (`@grok/sdk` 0.2.14, also published as `@xai-official/sdk`). Config, the facade, and the service provider are unchanged. Realtime connect timeout and event-buffer size are per-connect options on the PHP client, not `config/grok.php` keys.
 
 - README examples use the `Grok` client. `SpaceXSI` and `SpaceXAI` are not aliases in this package or in `tibor-src/grok-sdk-php`.
 - `$client->voice->realtime->connect()` opens a server-side Speech to Speech WebSocket and authenticates with the container client's API key via the `Authorization` header. Pass a `WebSocket` option to inject another implementation (for tests).
 - Mint an ephemeral token with `$client->voice->clientSecrets->create()` and connect with `connectRealtime(['clientSecret' => $secret])`, which authenticates through the `xai-client-secret.<value>` WebSocket subprotocol. `connectRealtime()` refuses an `apiKey`.
 - SIP: `$client->voice->calls->hangup($callId)` and `$client->voice->calls->refer($callId, ['target_uri' => $uri])`.
 - `TiborSrc\GrokSdkPhp\KNOWN_REALTIME_SERVER_EVENT_TYPES` and `isKnownRealtimeServerEventType()` list documented Realtime server events, including `"ping"`.
-- A request sends `user-agent: grok-sdk/0.2.14 (php)` unless `default_headers` already sets `user-agent`.
-- `xai-sdk-version` is `php/0.2.14` on every request. A value set in `default_headers` is replaced with that.
+- A request sends `user-agent: grok-sdk/0.2.15 (php)` unless `default_headers` already sets `user-agent`.
+- `xai-sdk-version` is `php/0.2.15` on every request. A value set in `default_headers` is replaced with that.
 
 ```php
 use TiborSrc\GrokSdkLaravel\Facades\Grok;
@@ -106,8 +141,8 @@ $client->voice->calls->hangup('call_123');
 The resolved client includes `tibor-src/grok-sdk-php` behavior from 0.2.13 (`@grok/sdk` 0.2.13, also published as `@xai-official/sdk`).
 
 - README examples use the `Grok` client. `SpaceXSI` and `SpaceXAI` are not aliases in this package or in `tibor-src/grok-sdk-php`.
-- A request sends `user-agent: grok-sdk/0.2.14 (php)` unless `default_headers` already sets `user-agent`.
-- `xai-sdk-version` is `php/0.2.14` on every request. A value set in `default_headers` is replaced with that.
+- A request sends `user-agent: grok-sdk/0.2.15 (php)` unless `default_headers` already sets `user-agent`.
+- `xai-sdk-version` is `php/0.2.15` on every request. A value set in `default_headers` is replaced with that.
 
 ```php
 use TiborSrc\GrokSdkLaravel\Facades\Grok;
@@ -126,8 +161,8 @@ The resolved client includes `tibor-src/grok-sdk-php` behavior from 0.2.12 (`@xa
 
 - `TiborSrc\GrokSdkPhp\Grok` is the client class. The container binds one client under that class. `TiborSrc\GrokSdkLaravel\Facades\Grok` resolves that same instance.
 - `config/grok.php` reads `XAI_API_KEY`, then `GROK_API_KEY` if `XAI_API_KEY` is unset or empty. When `api_key` is empty, the PHP client reads those two variables in the same order. `XAI_API_KEY` is used when both are set. A non-empty `api_key` still overrides both. The missing-key error names both variables.
-- A request sends `user-agent: grok-sdk/0.2.14 (php)` unless `default_headers` already sets `user-agent`.
-- `xai-sdk-version` is `php/0.2.14` on every request. A value set in `default_headers` is replaced with that.
+- A request sends `user-agent: grok-sdk/0.2.15 (php)` unless `default_headers` already sets `user-agent`.
+- `xai-sdk-version` is `php/0.2.15` on every request. A value set in `default_headers` is replaced with that.
 
 ```php
 use TiborSrc\GrokSdkLaravel\Facades\Grok;

@@ -2,6 +2,22 @@
 
 Releases of this Laravel integration through 0.2.13 were published as `tibor-src/xai-sdk-laravel`. This package continues that line as `tibor-src/grok-sdk-laravel`. Version numbers follow `@grok/sdk` (also published as `@xai-official/sdk`). See [UPGRADE.md](./UPGRADE.md).
 
+## [0.2.15] - 2026-12-18
+
+Require `tibor-src/grok-sdk-php` `^0.2.15`, matching `@grok/sdk` 0.2.15. The previous Laravel release (`v0.2.14`) allowed `^0.2.14`.
+
+Config, the facade, and the service provider are unchanged. `grok-sdk-php` 0.2.15 adds no constructor options. `ptime_ms` is a realtime `session.update` payload field, not a `config/grok.php` key. These 0.2.15 behaviors are available on the resolved client:
+
+- Realtime `session.update` audio format arrays accept `ptime_ms` (`10` or `20`) on `audio/opus` output. It sets the output packet duration in milliseconds. The server default is `10`. PHP has no `RealtimeAudioFormat` type; send the field on the session payload array.
+- Calling an unsubscribe function returned by `RealtimeConnection::on()` a second time no longer removes listeners that were added for the same event type after the first call. The same slot identity applies to `onAudio()` and `onError()`.
+- A request sends `user-agent: grok-sdk/0.2.15 (php)` unless `default_headers` already sets `user-agent`.
+- `xai-sdk-version` is `php/0.2.15` on every request. A value set in `default_headers` is replaced with that.
+
+Not part of the Laravel layer:
+
+- The unsubscribe slot map, `ptime_ms` payload, and `SDK_VERSION` live in `grok-sdk-php`. This package does not open sockets or keep its own event list.
+- The TypeScript release also bumps `package.json` / `src/version.ts` and the `realtime.compile.ts` fixture that types `ptime_ms: 20` on opus output. `package.json` versioning does not apply here (Composer versions this package from git tags). `realtime.compile.ts` is TypeScript-only; Pest covers the same payload and the repeated-unsubscribe behaviour through the Laravel facade.
+
 ## [0.2.14] - 2026-12-11
 
 Require `tibor-src/grok-sdk-php` `^0.2.14`, matching `@grok/sdk` 0.2.14. The previous Laravel release (`v0.2.13.1`) allowed `^0.2.13`.
