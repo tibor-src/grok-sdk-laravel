@@ -12,7 +12,7 @@
     "require": {
         "php": "^8.2.0",
         "illuminate/support": "^12.56.0 || ^13.23.0",
-        "tibor-src/grok-sdk-php": "^0.2.15"
+        "tibor-src/grok-sdk-php": "^0.2.16"
     },
     "conflict": {
         "laravel/framework": "<12.56.0 || >=14.0.0"

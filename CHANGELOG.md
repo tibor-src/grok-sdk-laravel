@@ -2,6 +2,22 @@
 
 Releases of this Laravel integration through 0.2.13 were published as `tibor-src/xai-sdk-laravel`. This package continues that line as `tibor-src/grok-sdk-laravel`. Version numbers follow `@grok/sdk` (also published as `@xai-official/sdk`). See [UPGRADE.md](./UPGRADE.md).
 
+## [0.2.16] - 2026-12-18
+
+Require `tibor-src/grok-sdk-php` `^0.2.16`, matching `@grok/sdk` 0.2.16. The previous Laravel release (`v0.2.15`) allowed `^0.2.15`.
+
+Config, the facade, and the service provider are unchanged. `grok-sdk-php` 0.2.16 adds no constructor options. These 0.2.16 behaviors are available on the resolved client:
+
+- SIP-only Realtime server events `output_audio_buffer.started`, `output_audio_buffer.stopped`, and `output_audio_buffer.cleared` on `KNOWN_REALTIME_SERVER_EVENT_TYPES`, `isKnownRealtimeServerEventType()`, and `RealtimeConnection::on()`. Each event has `response_id` and optional `event_id`. Direct WebSocket connections do not send them. PHP has no `RealtimeOutputAudioBuffer*Event` types; events are associative arrays.
+- Compacted conversation items (`responses->compact()` `output` entries) have `type` `"compaction"`. PHP has no `CompactionOutputItem` type; the field is a string on the output array. Passing `$compacted->output` back unchanged still works. Building an item yourself should set `type` to `"compaction"`.
+- A request sends `user-agent: grok-sdk/0.2.16 (php)` unless `default_headers` already sets `user-agent`.
+- `xai-sdk-version` is `php/0.2.16` on every request. A value set in `default_headers` is replaced with that.
+
+Not part of the Laravel layer:
+
+- The event-type registry, SIP buffer events, compaction `type`, and `SDK_VERSION` live in `grok-sdk-php`. This package does not open sockets or keep its own event list.
+- The TypeScript release also stops publishing the `@xai-official/sdk` npm mirror (last version 0.2.14), overrides vite to 7.3.8 and updates semver for security advisories, regenerates OpenAPI types (including an unused `InputAudio` schema), and adds TypeScript compile fixtures (`realtime.compile.ts`, `responses-compact.compile.ts`). Those npm/CI/OpenAPI-generator changes do not apply here. Composer versions this package from git tags (`composer.json` has no `version` field). Pest covers the SIP buffer events and compaction `type` `"compaction"` through the Laravel facade.
+
 ## [0.2.15] - 2026-12-18
 
 Require `tibor-src/grok-sdk-php` `^0.2.15`, matching `@grok/sdk` 0.2.15. The previous Laravel release (`v0.2.14`) allowed `^0.2.14`.
