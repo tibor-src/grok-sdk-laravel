@@ -13,14 +13,14 @@ composer require tibor-src/grok-sdk-laravel
 composer remove tibor-src/xai-sdk-laravel
 ```
 
-This package requires `tibor-src/grok-sdk-php` `^0.2.16`. Remove `tibor-src/xai-sdk-php` if Composer still has it after the swap.
+This package requires `tibor-src/grok-sdk-php` `^0.2.17`. Remove `tibor-src/xai-sdk-php` if Composer still has it after the swap.
 
 ## Mapping
 
 | Old (`tibor-src/xai-sdk-laravel`) | New (`tibor-src/grok-sdk-laravel`) |
 | --- | --- |
 | Composer name `tibor-src/xai-sdk-laravel` | `tibor-src/grok-sdk-laravel` |
-| Requires `tibor-src/xai-sdk-php` `^0.2.13` | Requires `tibor-src/grok-sdk-php` `^0.2.16` |
+| Requires `tibor-src/xai-sdk-php` `^0.2.13` | Requires `tibor-src/grok-sdk-php` `^0.2.17` |
 | Namespace `TiborSrc\XaiSdkLaravel` | `TiborSrc\GrokSdkLaravel` |
 | `TiborSrc\XaiSdkLaravel\XaiSdkLaravelServiceProvider` | `TiborSrc\GrokSdkLaravel\GrokSdkLaravelServiceProvider` |
 | `TiborSrc\XaiSdkLaravel\Facades\Grok` | `TiborSrc\GrokSdkLaravel\Facades\Grok` |
@@ -46,5 +46,5 @@ Then move values from `config/xai.php` into `config/grok.php` and delete the old
 
 - Env still reads `XAI_API_KEY` first, then `GROK_API_KEY`
 - A non-empty `api_key` still overrides both environment variables
-- The PHP client's base URL stays `https://api.x.ai/v1`
+- The PHP client's default base URL is `https://api.grok.com/v1` from grok-sdk-php v0.2.17 (it was `https://api.x.ai/v1` through v0.2.16). Leave `config/grok.php` `base_url` null to use that default. Set `base_url` to `https://api.x.ai/v1` if you need the previous host. The realtime WebSocket then uses `wss://api.grok.com/v1/realtime` unless you override `base_url`.
 - Request headers `xai-sdk-version` and `xai-sdk-language` keep those names, because the API expects them

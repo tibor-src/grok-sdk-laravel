@@ -36,7 +36,7 @@ it('forwards grok-imagine-image-2.0 and the retired image model id', function ()
     $client->images->generate($retired);
 
     expect($requests)->toHaveCount(2)
-        ->and($requests[0]->url)->toBe('https://api.x.ai/v1/images/generations')
+        ->and($requests[0]->url)->toBe('https://api.grok.com/v1/images/generations')
         ->and($requests[0]->json())->toBe($current)
         ->and($requests[1]->json())->toBe($retired);
 });

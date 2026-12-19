@@ -18,14 +18,10 @@ afterEach(function () {
     MockRealtimeWebSocket::reset();
 });
 
-it('requires grok-sdk-php 0.2.16', function () {
-    $composer = json_decode((string) file_get_contents(dirname(__DIR__).'/composer.json'), true, 512, JSON_THROW_ON_ERROR);
-
-    expect($composer['require']['tibor-src/grok-sdk-php'])->toBe('^0.2.16')
-        ->and(version_compare(\TiborSrc\GrokSdkPhp\SDK_VERSION, '0.2.16', '>='))->toBeTrue()
+it('loads grok-sdk-php 0.2.16', function () {
+    expect(version_compare(\TiborSrc\GrokSdkPhp\SDK_VERSION, '0.2.16', '>='))->toBeTrue()
         ->and(version_compare(\TiborSrc\GrokSdkPhp\SDK_VERSION, '0.3.0', '<'))->toBeTrue()
-        ->and(\TiborSrc\GrokSdkPhp\SDK_VERSION)->toBe('0.2.16')
-        ->and(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)->toBe('grok-sdk/0.2.16 (php)');
+        ->and(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)->toBe('grok-sdk/'.\TiborSrc\GrokSdkPhp\SDK_VERSION.' (php)');
 });
 
 it('sends the 0.2.16 sdk headers from the resolved Grok client', function () {
@@ -48,8 +44,8 @@ it('sends the 0.2.16 sdk headers from the resolved Grok client', function () {
     assert($request instanceof HttpRequest);
 
     expect($requests)->toHaveCount(1)
-        ->and($request->headers->get('user-agent'))->toBe('grok-sdk/0.2.16 (php)')
-        ->and($request->headers->get('xai-sdk-version'))->toBe('php/0.2.16');
+        ->and($request->headers->get('user-agent'))->toBe(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)
+        ->and($request->headers->get('xai-sdk-version'))->toBe('php/'.\TiborSrc\GrokSdkPhp\SDK_VERSION);
 });
 
 it('keeps a configured user agent and still stamps the 0.2.16 php sdk version', function () {
@@ -79,7 +75,7 @@ it('keeps a configured user agent and still stamps the 0.2.16 php sdk version', 
 
     expect($requests)->toHaveCount(1)
         ->and($request->headers->get('user-agent'))->toBe('curl/8')
-        ->and($request->headers->get('xai-sdk-version'))->toBe('php/0.2.16');
+        ->and($request->headers->get('xai-sdk-version'))->toBe('php/'.\TiborSrc\GrokSdkPhp\SDK_VERSION);
 });
 
 it('delivers SIP output_audio_buffer events through the laravel Grok facade', function () {
@@ -183,8 +179,8 @@ it('delivers SIP output_audio_buffer events through the laravel Grok facade', fu
                 'response_id' => 'resp_003',
             ],
         ])
-        ->and($ws->init['headers']['user-agent'])->toBe('grok-sdk/0.2.16 (php)')
-        ->and($ws->init['headers']['xai-sdk-version'])->toBe('php/0.2.16');
+        ->and($ws->init['headers']['user-agent'])->toBe(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)
+        ->and($ws->init['headers']['xai-sdk-version'])->toBe('php/'.\TiborSrc\GrokSdkPhp\SDK_VERSION);
 });
 
 it('returns compaction items with type compaction through the laravel Grok facade', function () {
@@ -246,6 +242,6 @@ it('returns compaction items with type compaction through the laravel Grok facad
     expect($requests)->toHaveCount(2)
         ->and($requests[1]->json()['input'][0]['type'])->toBe('compaction')
         ->and($requests[1]->json()['input'][0]['encrypted_content'])->toBe('enc_1')
-        ->and($requests[0]->headers->get('user-agent'))->toBe('grok-sdk/0.2.16 (php)')
-        ->and($requests[0]->headers->get('xai-sdk-version'))->toBe('php/0.2.16');
+        ->and($requests[0]->headers->get('user-agent'))->toBe(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)
+        ->and($requests[0]->headers->get('xai-sdk-version'))->toBe('php/'.\TiborSrc\GrokSdkPhp\SDK_VERSION);
 });

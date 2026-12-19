@@ -105,7 +105,7 @@ it('opens a realtime websocket from the laravel Grok facade with the api key', f
     $ws = MockRealtimeWebSocket::$instances[0] ?? null;
     assert($ws instanceof MockRealtimeWebSocket);
 
-    expect($ws->url)->toBe('wss://api.x.ai/v1/realtime?model=grok-voice-latest&call_id=call_abc')
+    expect($ws->url)->toBe('wss://api.grok.com/v1/realtime?model=grok-voice-latest&call_id=call_abc')
         ->and($ws->init['headers']['authorization'])->toBe('Bearer test-key')
         ->and($ws->init['headers']['user-agent'])->toBe(\TiborSrc\GrokSdkPhp\SDK_USER_AGENT)
         ->and($ws->init['headers']['xai-sdk-version'])->toBe('php/'.\TiborSrc\GrokSdkPhp\SDK_VERSION);
@@ -147,9 +147,9 @@ it('connects realtime with a client secret minted through the laravel client', f
     $ws = MockRealtimeWebSocket::$instances[0] ?? null;
     assert($ws instanceof MockRealtimeWebSocket);
 
-    expect($request->url)->toBe('https://api.x.ai/v1/realtime/client_secrets')
+    expect($request->url)->toBe('https://api.grok.com/v1/realtime/client_secrets')
         ->and($request->json())->toBe(['expires_after' => ['seconds' => 300]])
-        ->and($ws->url)->toBe('wss://api.x.ai/v1/realtime?model=grok-voice-latest')
+        ->and($ws->url)->toBe('wss://api.grok.com/v1/realtime?model=grok-voice-latest')
         ->and($ws->init)->toBe(['xai-client-secret.ephemeral-tok'])
         ->and($connection->isOpen)->toBeTrue();
 
@@ -184,10 +184,10 @@ it('hangs up and refers sip calls through the laravel client', function () {
 
     expect($requests)->toHaveCount(2)
         ->and($requests[0]->method)->toBe('POST')
-        ->and($requests[0]->url)->toBe('https://api.x.ai/v1/realtime/calls/call_123/hangup')
+        ->and($requests[0]->url)->toBe('https://api.grok.com/v1/realtime/calls/call_123/hangup')
         ->and($requests[0]->body)->toBeNull()
         ->and($requests[1]->method)->toBe('POST')
-        ->and($requests[1]->url)->toBe('https://api.x.ai/v1/realtime/calls/call%2F456/refer')
+        ->and($requests[1]->url)->toBe('https://api.grok.com/v1/realtime/calls/call%2F456/refer')
         ->and($requests[1]->json())->toBe(['target_uri' => 'sip:agent@example.com'])
         ->and($hungUp->http->requestId)->toBe('req_test')
         ->and($referred->http->requestId)->toBe('req_test');

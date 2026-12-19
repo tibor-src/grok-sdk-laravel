@@ -2,6 +2,24 @@
 
 Releases of this Laravel integration through 0.2.13 were published as `tibor-src/xai-sdk-laravel`. This package continues that line as `tibor-src/grok-sdk-laravel`. Version numbers follow `@grok/sdk` (also published as `@xai-official/sdk`). See [UPGRADE.md](./UPGRADE.md).
 
+## [0.2.17] - 2026-12-19
+
+Require `tibor-src/grok-sdk-php` `^0.2.17`, matching `@grok/sdk` 0.2.17. The previous Laravel release (`v0.2.16`) allowed `^0.2.16`.
+
+**Behavior change:** With `config/grok.php` `base_url` left `null` (the published default), the resolved client now uses `https://api.grok.com/v1`, so HTTP goes to `api.grok.com` and the realtime WebSocket connects to `wss://api.grok.com/v1/realtime`. `https://api.x.ai/v1` keeps working if you set `base_url` (or the PHP client's `baseURL`). If a firewall allowlist, proxy, or test mock names `api.x.ai`, add `api.grok.com` or set `base_url` to `https://api.x.ai/v1`.
+
+The facade and service provider are unchanged. `grok-sdk-php` 0.2.17 adds no constructor options. These 0.2.17 behaviors are available on the resolved client:
+
+- Default `baseURL` is `https://api.grok.com/v1`. An explicit `https://api.x.ai/v1` still works.
+- Documentation links in the PHP client point to `docs.grok.com`. This Laravel README had no `docs.x.ai` links to rewrite; the 0.2.17 notes point at [docs.grok.com](https://docs.grok.com).
+- A request sends `user-agent: grok-sdk/0.2.17 (php)` unless `default_headers` already sets `user-agent`.
+- `xai-sdk-version` is `php/0.2.17` on every request. A value set in `default_headers` is replaced with that.
+
+Not part of the Laravel layer:
+
+- `Transport::DEFAULT_BASE_URL`, realtime URL derivation, `SDK_VERSION`, and PHP README/docs links live in `grok-sdk-php`. This package still omits `baseURL` when `base_url` is null.
+- The TypeScript release also parses the updated voice docs table in `generate:voice` (PR #75), points generator source comments at `docs.grok.com` / `api.grok.com`, and bumps `package.json` / `src/version.ts`. Those generator scripts and npm versioning do not apply here. Composer versions this package from git tags (`composer.json` has no `version` field). Pest covers the default host through the Laravel container and that an explicit `https://api.x.ai/v1` `base_url` still works.
+
 ## [0.2.16] - 2026-12-18
 
 Require `tibor-src/grok-sdk-php` `^0.2.16`, matching `@grok/sdk` 0.2.16. The previous Laravel release (`v0.2.15`) allowed `^0.2.15`.

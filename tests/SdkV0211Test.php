@@ -105,7 +105,7 @@ it('sends each redact value as its own field from the resolved client', function
     assert($body instanceof FormData);
 
     expect($requests)->toHaveCount(1)
-        ->and($request->url)->toBe('https://api.x.ai/v1/stt')
+        ->and($request->url)->toBe('https://api.grok.com/v1/stt')
         ->and(array_map(
             static fn ($part): array => [$part->name, $part->value],
             $body->parts,

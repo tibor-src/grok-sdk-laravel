@@ -46,7 +46,7 @@ it('posts guidelines and the web and x search tools through the laravel client',
     /** @var array<string, mixed> $payload */
     $payload = $request->json();
 
-    expect($request->url)->toBe('https://api.x.ai/v1/responses')
+    expect($request->url)->toBe('https://api.grok.com/v1/responses')
         ->and($payload['guidelines'])->toBe($guidelines)
         ->and($payload['tools'])->toBe([
             ['type' => 'web_search'],
@@ -68,7 +68,7 @@ it('posts the 21:9 and 5:2 video aspect ratios through the laravel client', func
     $client->videos->generate($panoramic);
 
     expect($requests)->toHaveCount(2)
-        ->and($requests[0]->url)->toBe('https://api.x.ai/v1/videos/generations')
+        ->and($requests[0]->url)->toBe('https://api.grok.com/v1/videos/generations')
         ->and($requests[0]->json())->toBe($ultrawide)
         ->and($requests[1]->json())->toBe($panoramic);
 });
@@ -84,7 +84,7 @@ it('posts grok-voice-3.0 and grok-voice-2.0 on a client secret session', functio
     $client->voice->clientSecrets->create(['session' => ['model' => 'grok-voice-2.0']]);
 
     expect($requests)->toHaveCount(2)
-        ->and($requests[0]->url)->toBe('https://api.x.ai/v1/realtime/client_secrets')
+        ->and($requests[0]->url)->toBe('https://api.grok.com/v1/realtime/client_secrets')
         ->and($requests[0]->json())->toBe(['session' => ['model' => 'grok-voice-3.0']])
         ->and($requests[1]->json())->toBe(['session' => ['model' => 'grok-voice-2.0']]);
 });

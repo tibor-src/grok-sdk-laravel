@@ -209,7 +209,7 @@ it('creates a response through the mocked client and defaults store to false', f
         ->and($response->toText())->toBe('Hello world')
         ->and($requests)->toHaveCount(1)
         ->and($request->method)->toBe('POST')
-        ->and($request->url)->toBe('https://api.x.ai/v1/responses')
+        ->and($request->url)->toBe('https://api.grok.com/v1/responses')
         ->and($payload['store'])->toBeFalse()
         ->and($payload['stream'])->toBeTrue()
         ->and($payload['include'])->toBe(['reasoning.encrypted_content'])

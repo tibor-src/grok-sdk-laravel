@@ -114,7 +114,7 @@ it('sends webm, avi, and mov transcriptions and names unnamed blobs', function (
     $names = [];
 
     foreach ($requests as $request) {
-        expect($request->url)->toBe('https://api.x.ai/v1/stt')
+        expect($request->url)->toBe('https://api.grok.com/v1/stt')
             ->and($request->body)->toBeInstanceOf(FormData::class);
         assert($request->body instanceof FormData);
         $formats[] = $request->body->get('audio_format');
